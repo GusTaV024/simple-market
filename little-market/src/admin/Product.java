@@ -5,45 +5,50 @@ import java.util.Random;
 import java.util.Set;
 
 public class Product {
+    
+    private static final int MAX_ID = 10000;
+    private static final Random r = new Random();
+    private static final Set<Integer> usedId = new HashSet<>();
 
+    private final int id;
     private String name;
     private double price;
     private int quantity;
-    private int id;
-
-    Random r = new Random();
-    Set<Integer> used = new HashSet<>();
 
     public Product(String name, double price, int quantity) {
+        this.id = generateId();
         this.name = name;
         this.price = price;
         this.quantity = quantity;
     }
-
-    public void initializeId() {
+    
+    private static int generateId() {
         int id;
 
         do { 
-            id = r.nextInt(10000);
-        } while (used.contains(id)); 
+            id = r.nextInt(MAX_ID);
+        } while (usedId.contains(id)); 
 
-        this.id = id;
-        used.add(id);
-    }
+        usedId.add(id);
 
-    public String getName() {
-        return name;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public int getQuantity() {
-        return quantity;
+        return id;
     }
 
     public int getId() {
-        return id;
+        return this.id;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public double getPrice() {
+        return this.price;
+    }
+
+    public int getQuantity() {
+        return this.quantity;
     }
 }
+
+ 
